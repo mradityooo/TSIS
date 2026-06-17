@@ -24,10 +24,39 @@ class SalesDataController extends Controller
 
 public function dashboard()
     {
-    $data = SalesData::orderBy('id', 'asc')->get();
+    $query = SalesData::query();
 
-    $total = SalesData::sum('amount');
-    $count = SalesData::count();
+if(request('sales_leader')){
+    $query->where(
+        'sales_leader',
+        'like',
+        '%'.request('sales_leader').'%'
+    );
+}
+
+if(request('area')){
+    $query->where(
+        'area',
+        'like',
+        '%'.request('area').'%'
+    );
+}
+
+if(request('status')){
+    $query->where(
+        'status',
+        'like',
+        '%'.request('status').'%'
+    );
+}
+
+$data = $query
+    ->orderBy('id','asc')
+    ->get();
+
+$total = (clone $query)->sum('amount');
+
+$count = (clone $query)->count();
 
     $total20Ton = SalesData::selectRaw(
         'SUM(CAST(top_down AS INTEGER)) as total'

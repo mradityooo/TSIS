@@ -67,6 +67,14 @@
     <div class="flex-1"></div>
 
     <!-- KANAN -->
+
+       <button
+        type="button"
+        onclick="toggle('filterBox')"
+        class="bg-blue-500 hover:bg-blue-600 text-white  text-xs font-bold px-4 py-2">
+        FILTER
+    </button>
+
     <a href="{{ route('export') }}"
         class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-4 py-2">
         EXPORT EXCEL
@@ -79,7 +87,42 @@
 
 </div>
 
-    
+<div id="filterBox" class="hidden mt-4 border p-4 bg-gray-50 rounded">
+
+    <form method="GET" action="{{ route('dashboard') }}"
+          class="flex gap-3 flex-wrap">
+
+        <input type="text"
+               name="sales_leader"
+               placeholder="Sales Leader"
+               class="border rounded px-3 py-1 text-sm">
+
+        <input type="text"
+               name="area"
+               placeholder="Area"
+               class="border rounded px-3 py-1 text-sm">
+
+        <input type="text"
+               name="status"
+               placeholder="Status"
+               class="border rounded px-3 py-1 text-sm">
+
+        <button
+            type="submit"
+            class="h-8 px-4 bg-blue-600 text-blue rounded text-sm">
+            Apply
+        </button>
+
+        <a href="{{ route('dashboard') }}"
+        class="h-8 px-4 flex items-center bg-gray-500 text-white rounded text-sm">
+        Reset
+        </a>
+
+    </form>
+
+</div>
+
+
     <!-- TABLE -->
     <div class="relative border bg-white overflow-x-auto overflow-y-visible max-h-[75vh]">
 
