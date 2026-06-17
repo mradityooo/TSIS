@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+table {
+    align-self: flex-start;
+}
+
+table tbody tr {
+    height: auto !important;
+}
+
+table td {
+    height: auto !important;
+}
