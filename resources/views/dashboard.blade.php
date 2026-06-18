@@ -95,26 +95,26 @@
         <input type="text"
                name="sales_leader"
                placeholder="Sales Leader"
-               class="border rounded px-3 py-1 text-sm">
+               class="border px-3 py-1 text-sm">
 
         <input type="text"
                name="area"
                placeholder="Area"
-               class="border rounded px-3 py-1 text-sm">
+               class="border px-3 py-1 text-sm">
 
         <input type="text"
                name="status"
                placeholder="Status"
-               class="border rounded px-3 py-1 text-sm">
+               class="border px-3 py-1 text-sm">
 
         <button
             type="submit"
-            class="h-8 px-4 bg-blue-600 text-blue rounded text-sm">
+            class="h-8 px-4 flex items-center bg-blue-600 text-white  text-sm">
             Apply
         </button>
 
         <a href="{{ route('dashboard') }}"
-        class="h-8 px-4 flex items-center bg-gray-500 text-white rounded text-sm">
+        class="h-8 px-4 flex items-center bg-gray-500 text-white  text-sm">
         Reset
         </a>
 
