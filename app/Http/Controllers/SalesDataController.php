@@ -22,6 +22,35 @@ class SalesDataController extends Controller
         return view('sales.create');
     }
 
+    public function bulkDelete(Request $request)
+{
+    try {
+
+        $ids = $request->input('ids', []);
+
+        SalesData::whereIn('id', $ids)->delete();
+
+        return response()->json([
+            'success' => true
+        ]);
+
+    } catch (\Exception $e) {
+
+        return response()->json([
+            'success' => false,
+            'error' => $e->getMessage()
+        ], 500);
+    }
+}
+
+public function bulkColor(Request $request)
+{
+    $ids = $request->input('ids', []);
+    $color = $request->input('row_color');
+    SalesData::whereIn('id', $ids)->update(['row_color' => $color]);
+    return response()->json(['success' => true]);
+}
+
 public function dashboard()
     {
     $query = SalesData::query();

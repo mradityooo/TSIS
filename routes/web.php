@@ -23,6 +23,11 @@ Route::middleware('auth')->group(function () {
 // sales + summary
 Route::middleware(['auth'])->group(function () {
 
+    // route spesifik HARUS didaftarkan sebelum resource
+    Route::delete('/sales/bulk-delete', [SalesDataController::class, 'bulkDelete']);
+    Route::put('/sales/bulk-color', [SalesDataController::class, 'bulkColor']);
+    Route::put('/sales/{id}/inline-update', [SalesDataController::class, 'inlineUpdate']);
+
     Route::resource('sales', SalesDataController::class);
 
     Route::get('/summary', [SalesDataController::class, 'summary']);
@@ -30,8 +35,5 @@ Route::middleware(['auth'])->group(function () {
 
 Route::get('/export', [SalesDataController::class, 'export'])->name('export');
 Route::post('/import-excel', [SalesDataController::class, 'import'])->name('import.excel');
-
-Route::put('/sales/{id}/inline-update',
-    [SalesDataController::class, 'inlineUpdate']);
 
 require __DIR__.'/auth.php';

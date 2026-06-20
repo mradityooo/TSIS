@@ -55,35 +55,61 @@
         <div id="inputBox" class="hidden p-5 space-y-4">
 
     <!-- ACTION BAR -->
-    <div class="flex items-center">
+<div class="flex items-center gap-2">
 
-    <!-- KIRI -->
-    <button onclick="openModal()"
-        class="bg-yellow-400 hover:bg-yellow-500 text-black text-xs font-bold px-4 py-2">
-        INPUT DATA
-    </button>
+    <!-- KIRI: normal mode -->
+    <div id="normalActions" class="flex items-center gap-2">
+        <button onclick="openModal()"
+            class="bg-yellow-400 hover:bg-yellow-500 text-black text-xs font-bold px-4 py-2">
+            INPUT DATA
+        </button>
+    </div>
 
-    <!-- SPACER (INI KUNCINYA) -->
+    <!-- KIRI: select mode (hidden by default) -->
+    <div id="selectActions" class="hidden flex items-center gap-2">
+        <button onclick="bulkDelete()"
+            class="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-4 py-2">
+            DELETE (<span id="selectedCount">0</span>)
+        </button>
+        <button onclick="bulkApproved()"
+            class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-4 py-2">
+            APPROVED
+        </button>
+        <button onclick="bulkPartial()"
+            class="bg-yellow-400 hover:bg-yellow-500 text-black text-xs font-bold px-4 py-2">
+            PARTIAL
+        </button>
+        <button id="btnEdit" onclick="editSelected()"
+            class="bg-gray-400 text-white text-xs font-bold px-4 py-2 cursor-not-allowed"
+            disabled>
+            EDIT
+        </button>
+    </div>
+
+    <!-- SPACER -->
     <div class="flex-1"></div>
 
     <!-- KANAN -->
+    <div id="normalRight" class="flex items-center gap-2">
+        <button type="button" onclick="toggle('filterBox')"
+            class="bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold px-4 py-2">
+            FILTER
+        </button>
+        <a href="{{ route('export') }}"
+            class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-4 py-2">
+            EXPORT EXCEL
+        </a>
+        <button onclick="openImportModal()"
+            class="bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold px-4 py-2">
+            IMPORT EXCEL
+        </button>
+    </div>
 
-       <button
-        type="button"
-        onclick="toggle('filterBox')"
-        class="bg-blue-500 hover:bg-blue-600 text-white  text-xs font-bold px-4 py-2">
-        FILTER
+   <!-- SELECT / CANCEL button (selalu tampil di kanan) -->
+    <button id="btnSelect" onclick="toggleSelectMode()"
+        class="bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold px-4 py-2">
+        SELECT
     </button>
-
-    <a href="{{ route('export') }}"
-        class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-4 py-2">
-        EXPORT EXCEL
-    </a>
-
-   <button onclick="openImportModal()"
-    class="bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold px-4 py-2">
-    IMPORT EXCEL
-</button>
 
 </div>
 
@@ -110,12 +136,12 @@
         <button
             type="submit"
             class="h-8 px-4 flex items-center bg-blue-600 text-white  text-sm">
-            Apply
+            APPLY
         </button>
 
         <a href="{{ route('dashboard') }}"
         class="h-8 px-4 flex items-center bg-gray-500 text-white  text-sm">
-        Reset
+        RESET
         </a>
 
     </form>
@@ -131,7 +157,9 @@
     <!-- HEADER -->
     <thead class="bg-yellow-300">
 <tr>
-    <th class="border px-2 py-1 text-center">Action</th>
+    <th id="thCheckbox" class="border px-2 py-1 text-center hidden">
+        <input type="checkbox" id="selectAll" class="cursor-pointer">
+    </th>
     <th class="border px-2 py-1 text-center">No</th>
     <th class="border px-2 py-0">Sales Leader</th>
     <th class="border px-2 py-0">Area</th>
@@ -171,96 +199,19 @@ $rowColor = match($row->row_color) {
 @endphp
 
 
-@csrf
-@method('PUT')
-
 <tr data-id="{{ $row->id }}"
     class="{{ $rowColor }} hover:opacity-80 transition leading-none">
 
+    <td class="td-checkbox border px-2 py-1 text-center hidden">
+        <input type="checkbox" class="row-checkbox cursor-pointer" value="{{ $row->id }}">
+    </td>
 
-    <td class="border px-2 py-1 text-center relative">
-
-        <button
-            type="button"
-            onclick="toggleMenu('{{ $row->id }}', event)"
-            class="w-6 h-6 flex items-center justify-center hover:bg-gray-200 rounded"
-        >
-
-    </button>
-
-    
-
-    <div id="menu-{{ $row->id }}"
-        class="hidden absolute left-6 top-6 w-36 bg-white border shadow-lg text-xs z-50 rounded">
-
-        <!-- EDIT -->
-        <button type="button"
-            class="btn-edit block w-full text-left px-3 py-2 hover:bg-gray-100">
-            Edit
-        </button>
-
-        <!-- SAVE -->
-        <button type="button"
-            class="btn-save hidden block w-full text-left px-3 py-2 text-green-600 hover:bg-green-50">
-            Save
-        </button>
-
-        <!-- APPROVED -->
-        <!-- APPROVED -->
-<form action="/sales/{{ $row->id }}" method="POST">
-    @csrf
-    @method('PUT')
-
-    <input
-        type="hidden"
-        name="row_color"
-        value="approved">
-
-    <button
-        type="submit"
-        class="block w-full text-left px-3 py-2 hover:bg-green-100">
-
-        Approved
-
-    </button>
-</form>
-
-<!-- PARTIAL -->
-<form action="/sales/{{ $row->id }}" method="POST">
-    @csrf
-    @method('PUT')
-
-    <input
-        type="hidden"
-        name="row_color"
-        value="partial">
-
-    <button
-        type="submit"
-        class="block w-full text-left px-3 py-2 hover:bg-yellow-100">
-
-        Partial
-
-    </button>
-</form>
-
-        <!-- DELETE -->
-        <form action="/sales/{{ $row->id }}" method="POST">
-            @csrf
-            @method('DELETE')
-            <button onclick="return confirm('Yakin hapus?')"
-                class="block w-full text-left px-3 py-2 text-red-600 hover:bg-red-50">
-                Delete
-            </button>
-        </form>
-
-    </div>
-
-</td>
     <!-- NO -->
     <td class="border px-2 py-1 text-center">{{ $index + 1 }}</td>
 
-    <td class="border px-2 py-0 whitespace-nowrap leading-none">
+        <!--  -->
+
+    <td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
 <span class="view-mode">
     {{ $row->sales_leader }}
@@ -272,7 +223,7 @@ $rowColor = match($row->row_color) {
     class="edit-mode hidden border px-2 py-0 w-full text-xs">
 
 </td>
-    <td class="border px-2 py-0 whitespace-nowrap leading-none">
+    <td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
 <span class="view-mode">
     {{ $row->area }}
@@ -284,7 +235,7 @@ $rowColor = match($row->row_color) {
     class="edit-mode hidden border px-2 py-0 w-full text-xs">
 
 </td>
-    <td class="border px-2 py-0 whitespace-nowrap leading-none">
+    <td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->ppsr ?? '-' }}
@@ -297,7 +248,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->end_dest ?? '-' }}
@@ -310,7 +261,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->customer }}
@@ -323,7 +274,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->pp_st ?? '-' }}
@@ -336,7 +287,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->model ?? '-' }}
@@ -349,7 +300,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->possible_invoice ?? '-' }}
@@ -362,7 +313,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->top_down ?? '-' }}
@@ -389,7 +340,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->top ?? '-' }}
@@ -402,7 +353,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->status ?? '-' }}
@@ -415,7 +366,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->serial_number ?? '-' }}
@@ -429,7 +380,7 @@ $rowColor = match($row->row_color) {
 </td>
 
 <!-- UPDATE -->
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->update ?? '-' }}
@@ -443,7 +394,7 @@ $rowColor = match($row->row_color) {
 </td>
 
 <!-- CONFIDENCE -->
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->confidence_level ?? '-' }}
@@ -457,7 +408,7 @@ $rowColor = match($row->row_color) {
 </td>
 
 <!-- TARGET -->
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->target_invoice ?? '-' }}
@@ -471,7 +422,7 @@ $rowColor = match($row->row_color) {
 </td>
 
 <!-- WEEK -->
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->week ?? '-' }}
@@ -506,7 +457,7 @@ $gpColor = ($row->gp_percent ?? 0) > 20
 </td>
 
 <!-- VALUE GP -->
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ isset($row->gp_value) ? number_format($row->gp_value) : '-' }}
@@ -520,7 +471,7 @@ $gpColor = ($row->gp_percent ?? 0) > 20
 </td>
 
 <!-- NP % -->
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->np_percent ?? '-' }}
@@ -535,7 +486,7 @@ $gpColor = ($row->gp_percent ?? 0) > 20
 </td>
 
 <!-- BRANCH HEAD LEADER -->
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->branch_head_leader ?? '-' }}
@@ -549,7 +500,7 @@ $gpColor = ($row->gp_percent ?? 0) > 20
 </td>
 
 <!-- BY REGION -->
-<td class="border px-2 py-0 whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->by_region ?? '-' }}
@@ -564,7 +515,7 @@ $gpColor = ($row->gp_percent ?? 0) > 20
 
 </tr>
 
-</form>
+
 
 @endforeach
     </tbody>
@@ -761,9 +712,9 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
             <tbody>
                 @foreach($summaryRegion as $row)
                 <tr>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">{{ $row->by_region }}</td>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">{{ $row->qty }}</td>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->by_region }}</td>
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
                         {{ number_format($row->value,0,',','.') }}
                     </td>
                 </tr>
@@ -784,9 +735,9 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
             <tbody>
                 @foreach($summaryDestination as $row)
                 <tr>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">{{ $row->end_dest }}</td>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">{{ $row->qty }}</td>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->end_dest }}</td>
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
                         {{ number_format($row->value,0,',','.') }}
                     </td>
                 </tr>
@@ -808,19 +759,19 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
     <tbody>
     @foreach($summarySalesman as $row)
         <tr>
-            <td class="border px-2 py-1.5 whitespace-nowrap">
+            <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
                 {{ $row->ppsr }}
             </td>
 
-            <td class="border px-2 py-1.5 whitespace-nowrap">
+            <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
                 {{ $row->qty }}
             </td>
 
-            <td class="border px-2 py-1.5 whitespace-nowrap">
+            <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
                 {{ $row->qty20t }}
             </td>
 
-            <td class="border px-2 py-1.5 whitespace-nowrap">
+            <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
                 {{ number_format($row->value,0,',','.') }}
             </td>
         </tr>
@@ -841,9 +792,9 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
             <tbody>
                 @foreach($summarySalesLeader as $row)
                 <tr>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">{{ $row->sales_leader }}</td>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">{{ $row->qty }}</td>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->sales_leader }}</td>
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
                         {{ number_format($row->value,0,',','.') }}
                     </td>
                 </tr>
@@ -864,9 +815,9 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
             <tbody>
                 @foreach($summaryBranchLeader as $row)
                 <tr>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">{{ $row->branch_head_leader }}</td>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">{{ $row->qty }}</td>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->branch_head_leader }}</td>
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
                         {{ number_format($row->value,0,',','.') }}
                     </td>
                 </tr>
@@ -887,9 +838,9 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
             <tbody>
                 @foreach($summaryStatus as $row)
                 <tr>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">{{ $row->status }}</td>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">{{ $row->qty }}</td>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->status }}</td>
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
                         {{ number_format($row->value,0,',','.') }}
                     </td>
                 </tr>
@@ -910,9 +861,9 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
             <tbody>
                 @foreach($summaryConfidence as $row)
                 <tr>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">{{ $row->confidence_level }}</td>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">{{ $row->qty }}</td>
-                    <td class="border px-2 py-1.5 whitespace-nowrap">
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->confidence_level }}</td>
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
+                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
                         {{ number_format($row->value,0,',','.') }}
                     </td>
                 </tr>
@@ -955,79 +906,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <div id="modalForm"
 class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
 
-<div id="editModal"
-class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
 
-    <div class="bg-white w-[600px] max-w-[90%] max-h-[85vh] overflow-y-auto shadow-lg">
-
-        <!-- HEADER -->
-        <div class="flex justify-between items-center px-6 py-4 border-b">
-            <h2 class="text-sm font-semibold uppercase text-gray-800">
-                Edit Data
-            </h2>
-
-            <button onclick="closeEditModal()" class="text-gray-400 text-lg">✕</button>
-        </div>
-
-        <!-- BODY -->
-        <div class="px-6 py-5">
-
-            <form id="editForm" method="POST">
-                @csrf
-                @method('PUT')
-
-                <div class="grid grid-cols-2 gap-4 text-sm">
-
-                    <input name="sales_leader" id="edit_sales_leader" class="input">
-                    <input name="area" id="edit_area" class="input">
-
-                    <input name="ppsr" id="edit_ppsr" class="input">
-                    <input name="end_dest" id="edit_end_dest" class="input">
-
-                    <input name="customer" id="edit_customer" class="input">
-                    <input name="model" id="edit_model" class="input">
-
-                    <input name="amount" id="edit_amount" class="input">
-
-                   
-
-                    <input name="gp_percent" id="edit_gp_percent" class="input">
-
-                    <input name="gp_value" id="edit_gp_value" class="input">
-
-                    <input name="np_percent" id="edit_np_percent" class="input">
-
-                     <input name="week" id="edit_week" class="input">
-
-                    <input name="branch_head_leader"
-                        id="edit_branch_head_leader"
-                        class="input">
-
-                    <input name="by_region"
-                        id="edit_by_region"
-                        class="input">
-
-                </div>
-
-                <div class="mt-6 flex justify-end gap-2">
-
-                    <button type="button"
-                        onclick="closeEditModal()"
-                        class="px-4 py-2 bg-gray-200">
-                        Cancel
-                    </button>
-
-                    <button class="bg-yellow-400 px-5 py-2 font-semibold">
-                        Update
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-    </div>
-</div>
 
     <!-- CONTAINER -->
     <div class="bg-white w-[600px] max-w-[90%] max-h-[85vh] overflow-y-auto rounded-none shadow-lg">
@@ -1156,53 +1035,6 @@ function toggleMenu(id, event) {
 }
 </script>
 
-<script>
-function openEditModal(id, data) {
-    const form = document.getElementById('editForm');
-
-    // set action
-    form.action = '/sales/' + id;
-
-    // isi data
-    document.getElementById('edit_sales_leader').value = data.sales_leader ?? '';
-    document.getElementById('edit_area').value = data.area ?? '';
-    document.getElementById('edit_ppsr').value = data.ppsr ?? '';
-    document.getElementById('edit_end_dest').value = data.end_dest ?? '';
-    document.getElementById('edit_customer').value = data.customer ?? '';
-    document.getElementById('edit_model').value = data.model ?? '';
-    document.getElementById('edit_amount').value = data.amount ?? '';
-
-document.getElementById('edit_gp_percent').value =
-    data.gp_percent ?? '';
-
-document.getElementById('edit_gp_value').value =
-    data.gp_value ?? '';
-
-document.getElementById('edit_np_percent').value =
-    data.np_percent ?? '';
-
-document.getElementById('edit_week').value =
-    data.week ?? '';
-
-
-document.getElementById('edit_branch_head_leader').value =
-    data.branch_head_leader ?? '';
-
-document.getElementById('edit_by_region').value =
-    data.by_region ?? '';
-
-    // tampilkan modal
-    let modal = document.getElementById('editModal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-}
-
-function closeEditModal() {
-    let modal = document.getElementById('editModal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-}
-</script>
 
 <script>
 function changeStatus(id, status) {
@@ -1214,7 +1046,16 @@ function changeStatus(id, status) {
         },
         body: JSON.stringify({ status: status })
     })
-    .then(() => location.reload());
+    .then(() => {
+    checkedRows.forEach(row => {
+        row.classList.remove(
+            'bg-red-100',
+            'bg-yellow-100'
+        );
+
+        row.classList.add('bg-green-100');
+    });
+})
 }
 </script>
 
@@ -1232,165 +1073,249 @@ function closeImportModal() {
 }
 </script>
 
+
+
 <script>
+let selectMode = false;
 
-document.querySelectorAll('.btn-edit').forEach(button => {
+function toggleSelectMode() {
+    selectMode = !selectMode;
+    const btn = document.getElementById('btnSelect');
+    const normalActions = document.getElementById('normalActions');
+    const selectActions = document.getElementById('selectActions');
+    const normalRight = document.getElementById('normalRight');
+    const thCheckbox = document.getElementById('thCheckbox');
+    const tdCheckboxes = document.querySelectorAll('.td-checkbox');
 
-    button.addEventListener('click', function () {
+    if (selectMode) {
+        // masuk select mode
+        btn.textContent = 'CANCEL';
+        btn.classList.replace('bg-blue-500', 'bg-gray-500');
+        btn.classList.replace('hover:bg-blue-600', 'hover:bg-gray-600');
+        normalActions.classList.add('hidden');
+        selectActions.classList.remove('hidden');
+        normalRight.classList.add('hidden');
+        thCheckbox.classList.remove('hidden');
+        tdCheckboxes.forEach(td => td.classList.remove('hidden'));
+    } else {
+        // keluar select mode
+        btn.textContent = 'SELECT';
+        btn.classList.replace('bg-gray-500', 'bg-blue-500');
+        btn.classList.replace('hover:bg-gray-600', 'hover:bg-blue-600');
+        normalActions.classList.remove('hidden');
+        selectActions.classList.add('hidden');
+        normalRight.classList.remove('hidden');
+        thCheckbox.classList.add('hidden');
+        tdCheckboxes.forEach(td => td.classList.add('hidden'));
 
-        let row = this.closest('tr');
+        // reset semua checkbox
+        document.querySelectorAll('.row-checkbox').forEach(cb => cb.checked = false);
+        document.getElementById('selectAll').checked = false;
+        updateActionButtons();
+    }
+}
 
-        // hide text
-        row.querySelectorAll('.view-mode').forEach(el => {
-            el.classList.add('hidden');
-        });
-
-        // show input
-        row.querySelectorAll('.edit-mode').forEach(el => {
-            el.classList.remove('hidden');
-        });
-
-        // toggle button
-        row.querySelector('.btn-save').classList.remove('hidden');
-
-        this.classList.add('hidden');
-
-    });
-
+// SELECT ALL
+document.getElementById('selectAll').addEventListener('change', function () {
+    document.querySelectorAll('.row-checkbox').forEach(cb => cb.checked = this.checked);
+    updateActionButtons();
 });
 
-document.querySelectorAll('.btn-save').forEach(button => {
+document.querySelectorAll('.row-checkbox').forEach(cb => {
+    cb.addEventListener('change', updateActionButtons);
+});
 
-    button.addEventListener('click', async function () {
+function updateActionButtons() {
+    const checked = document.querySelectorAll('.row-checkbox:checked');
+    const count = checked.length;
+    document.getElementById('selectedCount').textContent = count;
 
-        let row = this.closest('tr');
+    // tombol edit: aktif hanya kalau pilih tepat 1
+    const btnEdit = document.getElementById('btnEdit');
+    if (count === 1) {
+        btnEdit.disabled = false;
+        btnEdit.classList.remove('bg-gray-400', 'cursor-not-allowed');
+        btnEdit.classList.add('bg-blue-500', 'hover:bg-blue-600', 'cursor-pointer');
+    } else {
+        btnEdit.disabled = true;
+        btnEdit.classList.add('bg-gray-400', 'cursor-not-allowed');
+        btnEdit.classList.remove('bg-blue-500', 'hover:bg-blue-600', 'cursor-pointer');
+    }
+}
 
-        let id = row.dataset.id;
+// BULK DELETE
+async function bulkDelete() {
+    const checked = document.querySelectorAll('.row-checkbox:checked');
+    const ids = Array.from(checked).map(cb => cb.value);
+    if (ids.length === 0) return;
+    if (!confirm(`Yakin hapus ${ids.length} data?`)) return;
 
-        let formData = {
+    const response = await fetch('/sales/bulk-delete', {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({ ids })
+    });
 
-            sales_leader:
-                row.querySelector('[name="sales_leader"]')?.value,
+    const result = await response.json();
+    if (result.success) {
+        checked.forEach(cb => cb.closest('tr').remove());
+        document.getElementById('selectAll').checked = false;
+        updateActionButtons();
+    } else {
+        alert('Gagal hapus data');
+    }
+}
 
-            area:
-                row.querySelector('[name="area"]')?.value,
+// BULK APPROVED
+async function bulkApproved() {
+    const checked = document.querySelectorAll('.row-checkbox:checked');
+    const ids = Array.from(checked).map(cb => cb.value);
+    if (ids.length === 0) return;
 
-            ppsr:
-                row.querySelector('[name="ppsr"]')?.value,
 
-            end_dest:
-                row.querySelector('[name="end_dest"]')?.value,
+    const response = await fetch('/sales/bulk-color', {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({ ids, row_color: 'approved' })
+    });
 
-            customer:
-                row.querySelector('[name="customer"]')?.value,
-
-            pp_st:
-                row.querySelector('[name="pp_st"]')?.value,
-
-            model:
-                row.querySelector('[name="model"]')?.value,
-
-            possible_invoice:
-                row.querySelector('[name="possible_invoice"]')?.value,
-
-            top_down:
-                row.querySelector('[name="top_down"]')?.value,
-
-            amount:
-                row.querySelector('[name="amount"]')?.value,
-
-            top:
-                row.querySelector('[name="top"]')?.value,
-
-            status:
-                row.querySelector('[name="status"]')?.value,
-
-            serial_number:
-                row.querySelector('[name="serial_number"]')?.value,
-
-            update:
-                row.querySelector('[name="update"]')?.value,
-
-            confidence_level:
-                row.querySelector('[name="confidence_level"]')?.value,
-
-            target_invoice:
-                row.querySelector('[name="target_invoice"]')?.value,
-
-            gp_percent:
-                row.querySelector('[name="gp_percent"]')?.value,
-
-            gp_value:
-                row.querySelector('[name="gp_value"]')?.value,
-
-            np_percent:
-                row.querySelector('[name="np_percent"]')?.value,
-
-            week:
-                row.querySelector('[name="week"]')?.value,
-
-            branch_head_leader:
-                row.querySelector('[name="branch_head_leader"]')?.value,
-
-            by_region:
-                row.querySelector('[name="by_region"]')?.value,
-
-        };
-
-        let response = await fetch(`/sales/${id}/inline-update`, {
-
-            method: 'PUT',
-
-            headers: {
-                'Content-Type': 'application/json',
-
-                'X-CSRF-TOKEN':
-                    document.querySelector('meta[name="csrf-token"]').content
-            },
-
-            body: JSON.stringify(formData)
-
+    const result = await response.json();
+    if (result.success) {
+        checked.forEach(cb => {
+            const row = cb.closest('tr');
+            row.classList.remove('bg-green-200', 'bg-yellow-200');
+            row.classList.add('bg-green-200');
         });
+        toggleSelectMode(); // keluar select mode
+    }
+}
 
-        let result = await response.json();
+// BULK PARTIAL
+async function bulkPartial() {
+    const checked = document.querySelectorAll('.row-checkbox:checked');
+    const ids = Array.from(checked).map(cb => cb.value);
+    if (ids.length === 0) return;
 
-        if(result.success){
 
-            // update tampilan text
-            row.querySelectorAll('.view-mode').forEach(span => {
+    const response = await fetch('/sales/bulk-color', {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({ ids, row_color: 'partial' })
+    });
 
-                let input = span.parentElement.querySelector('.edit-mode');
+    const result = await response.json();
+    if (result.success) {
+        checked.forEach(cb => {
+            const row = cb.closest('tr');
+            row.classList.remove('bg-green-200', 'bg-yellow-200');
+            row.classList.add('bg-yellow-200');
+        });
+        toggleSelectMode();
+    }
+}
 
-                if(input){
+// EDIT (1 row)
+function editSelected() {
 
-                    span.textContent = input.value;
+    const checked =
+        document.querySelector('.row-checkbox:checked');
 
-                }
+    if (!checked) {
+        alert('Pilih 1 data');
+        return;
+    }
 
-                span.classList.remove('hidden');
+    const row = checked.closest('tr');
 
-            });
+    row.querySelectorAll('.view-mode').forEach(el => {
+        el.classList.add('hidden');
+    });
 
-            // sembunyikan input
-            row.querySelectorAll('.edit-mode').forEach(input => {
-                input.classList.add('hidden');
-            });
+    row.querySelectorAll('.edit-mode').forEach(el => {
+        el.classList.remove('hidden');
+    });
 
-            // toggle button
-            row.querySelector('.btn-edit').classList.remove('hidden');
+    const btn = document.getElementById('btnEdit');
 
-            row.querySelector('.btn-save').classList.add('hidden');
+    btn.textContent = 'SAVE';
+    btn.classList.remove('bg-gray-400');
+    btn.classList.add('bg-green-500');
 
-        } else {
+    btn.onclick = () => saveSelected(row);
+}
 
-            alert('Update gagal');
+function saveSelected(row) {
 
+    const id = row.dataset.id;
+
+    const formData = new FormData();
+
+    row.querySelectorAll('.edit-mode').forEach(input => {
+        formData.append(
+            input.name,
+            input.value
+        );
+    });
+
+    formData.append('_method', 'PUT');
+
+    fetch('/sales/' + id, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN':
+                document.querySelector(
+                    'meta[name="csrf-token"]'
+                ).content
+        },
+        body: formData
+    })
+    .then(response => response.text())
+    .then(() => {
+
+    row.querySelectorAll('td').forEach(td => {
+        const span = td.querySelector('.view-mode');
+        const input = td.querySelector('.edit-mode');
+
+        if (span && input) {
+            span.textContent = input.value;
         }
-
     });
 
-});
+    row.querySelectorAll('.view-mode').forEach(el => {
+        el.classList.remove('hidden');
+    });
 
+    row.querySelectorAll('.edit-mode').forEach(el => {
+        el.classList.add('hidden');
+    });
+
+    const btn = document.getElementById('btnEdit');
+
+    btn.textContent = 'EDIT';
+    btn.onclick = editSelected;
+
+    btn.classList.remove('bg-green-500');
+    btn.classList.add('bg-blue-500');
+
+    toggleSelectMode(); // keluar dari select mode
+
+    
+
+    })
+    .catch(error => {
+        console.error(error);
+        alert('Gagal update');
+    });
+}
 </script>
 
 @endsection
