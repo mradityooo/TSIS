@@ -95,6 +95,7 @@ $count = (clone $query)->count();
     $summaryRegion = SalesData::selectRaw("
         by_region,
         SUM(COALESCE(possible_invoice::numeric,0)) as qty,
+        SUM(COALESCE(top_down::numeric,0)) as qty20t,
         SUM(COALESCE(amount,0)) as value
     ")
     ->groupBy('by_region')
@@ -105,6 +106,7 @@ $count = (clone $query)->count();
     $summaryDestination = SalesData::selectRaw("
         end_dest,
         SUM(COALESCE(possible_invoice::numeric,0)) as qty,
+        SUM(COALESCE(top_down::numeric,0)) as qty20t,
         SUM(COALESCE(amount,0)) as value
     ")
     ->groupBy('end_dest')
@@ -115,6 +117,7 @@ $count = (clone $query)->count();
     $summarySalesman = SalesData::selectRaw("
         ppsr,
         SUM(COALESCE(possible_invoice::numeric,0)) as qty,
+        SUM(COALESCE(top_down::numeric,0)) as qty20t,
         SUM(COALESCE(amount,0)) as value
     ")
     ->groupBy('ppsr')
@@ -125,6 +128,7 @@ $count = (clone $query)->count();
     $summarySalesLeader = SalesData::selectRaw("
         sales_leader,
         SUM(COALESCE(possible_invoice::numeric,0)) as qty,
+        SUM(COALESCE(top_down::numeric,0)) as qty20t,
         SUM(COALESCE(amount,0)) as value
     ")
     ->groupBy('sales_leader')
@@ -135,6 +139,7 @@ $count = (clone $query)->count();
     $summaryBranchLeader = SalesData::selectRaw("
         branch_head_leader,
         SUM(COALESCE(possible_invoice::numeric,0)) as qty,
+        SUM(COALESCE(top_down::numeric,0)) as qty20t,
         SUM(COALESCE(amount,0)) as value
     ")
     ->groupBy('branch_head_leader')
@@ -145,6 +150,7 @@ $count = (clone $query)->count();
     $summaryStatus = SalesData::selectRaw("
         status,
         SUM(COALESCE(possible_invoice::numeric,0)) as qty,
+        SUM(COALESCE(top_down::numeric,0)) as qty20t,
         SUM(COALESCE(amount,0)) as value
     ")
     ->groupBy('status')
@@ -155,6 +161,7 @@ $count = (clone $query)->count();
     $summaryConfidence = SalesData::selectRaw("
         confidence_level,
         SUM(COALESCE(possible_invoice::numeric,0)) as qty,
+        SUM(COALESCE(top_down::numeric,0)) as qty20t,
         SUM(COALESCE(amount,0)) as value
     ")
     ->groupBy('confidence_level')

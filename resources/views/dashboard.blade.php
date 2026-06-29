@@ -7,10 +7,10 @@
     <!-- TITLE -->
     <div class="border-l-4 border-yellow-400 pl-4">
         <h1 class="text-lg font-bold uppercase text-gray-900">
-            Management Orchestrator
+            Possible Invoice System Input & Summary
         </h1>
         <p class="text-xs text-gray-500 uppercase tracking-wider">
-            Enterprise Monitoring & Data Portal
+            
         </p>
     </div>
 
@@ -397,7 +397,7 @@ $rowColor = match($row->row_color) {
 <td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
-        {{ $row->confidence_level ?? '-' }}
+         {{ $row->confidence_level !== null ? $row->confidence_level . '%' : '-' }}
     </span>
 
     <input type="text"
@@ -703,7 +703,7 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
         <table class="border border-collapse text-xs self-start h-fit">
         <thead class="bg-yellow-300">
         <tr>
-            <th class="border px-2 py-1">By Salesman</th>
+            <th class="border px-2 py-1">By Region</th>
             <th class="border px-2 py-1">Qty</th>
             <th class="border px-2 py-1">Value</th>
         </tr>

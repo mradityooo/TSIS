@@ -75,7 +75,7 @@
         <div class="flex items-center gap-3">
             <img src="{{ asset('logo_trakindo.png') }}" class="h-6">
             <span class="font-bold text-sm tracking-wide">
-                TSIS - Trakindo System Input & Summary
+                CHAMPION SQUAD PRIME PRODUCT SUMATERA AREA
             </span>
         </div>
 
