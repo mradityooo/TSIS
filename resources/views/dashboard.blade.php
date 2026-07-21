@@ -61,7 +61,7 @@
     <div id="normalActions" class="flex items-center gap-2">
         <button onclick="openModal()"
             class="bg-yellow-400 hover:bg-yellow-500 text-black text-xs font-bold px-4 py-2">
-            INPUT DATA
+            Input Data
         </button>
     </div>
 
@@ -69,20 +69,20 @@
     <div id="selectActions" class="hidden flex items-center gap-2">
         <button onclick="bulkDelete()"
             class="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-4 py-2">
-            DELETE (<span id="selectedCount">0</span>)
+            Delete (<span id="selectedCount">0</span>)
         </button>
         <button onclick="bulkApproved()"
             class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-4 py-2">
-            APPROVED
+                Invoice
         </button>
         <button onclick="bulkPartial()"
             class="bg-yellow-400 hover:bg-yellow-500 text-black text-xs font-bold px-4 py-2">
-            PARTIAL
+            Progress RA/BAST
         </button>
         <button id="btnEdit" onclick="editSelected()"
             class="bg-gray-400 text-white text-xs font-bold px-4 py-2 cursor-not-allowed"
             disabled>
-            EDIT
+            Edit
         </button>
     </div>
 
@@ -93,22 +93,22 @@
     <div id="normalRight" class="flex items-center gap-2">
         <button type="button" onclick="toggle('filterBox')"
             class="bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold px-4 py-2">
-            FILTER
+            Filter
         </button>
         <a href="{{ route('export') }}"
             class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-4 py-2">
-            EXPORT EXCEL
+            Export Excel
         </a>
         <button onclick="openImportModal()"
             class="bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold px-4 py-2">
-            IMPORT EXCEL
+            Import Excel
         </button>
     </div>
 
    <!-- SELECT / CANCEL button (selalu tampil di kanan) -->
     <button id="btnSelect" onclick="toggleSelectMode()"
         class="bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold px-4 py-2">
-        SELECT
+        Select
     </button>
 
 </div>
@@ -135,13 +135,13 @@
 
         <button
             type="submit"
-            class="h-8 px-4 flex items-center bg-blue-600 text-white  text-sm">
-            APPLY
+             class="bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold px-4 py-2">
+            Apply
         </button>
 
         <a href="{{ route('dashboard') }}"
-        class="h-8 px-4 flex items-center bg-gray-500 text-white  text-sm">
-        RESET
+        class="h-8 px-4 flex items-center bg-gray-500 text-white text-xs font-bold px-4 py2">
+        Reset
         </a>
 
     </form>
@@ -178,9 +178,9 @@
     <th class="border px-2 py-0">Confidence Level</th>
     <th class="border px-2 py-0">Target Invoice</th>
     
-    <th class="border px-2 py-0">%GP</th>
+    <th class="border px-2 py-0">GP %</th>
     <th class="border px-2 py-0">Value GP</th>
-    <th class="border px-2 py-0">%NP</th>
+    <th class="border px-2 py-0">NPV</th>
     <th class="border px-2 py-0">Week</th>
     <th class="border px-2 py-0">Branch Head Leader</th>
     <th class="border px-2 py-0">By Region</th>
@@ -421,20 +421,6 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<!-- WEEK -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
-
-    <span class="view-mode">
-        {{ $row->week ?? '-' }}
-    </span>
-
-    <input type="text"
-        name="week"
-        value="{{ $row->week }}"
-        class="edit-mode hidden border px-2 py-0 w-full text-xs">
-
-</td>
-
 <!-- GP % -->
 @php
 $gpColor = ($row->gp_percent ?? 0) > 20
@@ -481,6 +467,20 @@ $gpColor = ($row->gp_percent ?? 0) > 20
         step="0.01"
         name="np_percent"
         value="{{ $row->np_percent }}"
+        class="edit-mode hidden border px-2 py-0 w-full text-xs">
+
+</td>
+
+<!-- WEEK -->
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+
+    <span class="view-mode">
+        {{ $row->week ?? '-' }}
+    </span>
+
+    <input type="text"
+        name="week"
+        value="{{ $row->week }}"
         class="edit-mode hidden border px-2 py-0 w-full text-xs">
 
 </td>

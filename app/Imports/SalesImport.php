@@ -17,6 +17,7 @@ class SalesImport implements ToModel, WithStartRow, WithCalculatedFormulas
 
     public function model(array $row)
     {
+        
         // skip row kosong
         if (
             empty($row[1]) &&
@@ -63,6 +64,8 @@ class SalesImport implements ToModel, WithStartRow, WithCalculatedFormulas
                 : 0,
 
             'np_percent'         => $row[19] ?? null,
+            'week'               => $row[20] ?? null,
+
 
             'branch_head_leader' => $row[21] ?? null,
             'by_region'          => $row[22] ?? null,
