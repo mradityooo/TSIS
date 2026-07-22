@@ -12,7 +12,7 @@ class SalesImport implements ToModel, WithStartRow, WithCalculatedFormulas
 {
     public function startRow(): int
     {
-        return 6;
+        return 5;
     }
 
     public function model(array $row)

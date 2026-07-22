@@ -87,6 +87,10 @@ $total = (clone $query)->sum('amount');
 
 $count = (clone $query)->count();
 
+$totalPossibleInvoice = (clone $query)->sum('possible_invoice');
+
+$totalTopDown = (clone $query)->sum('top_down');
+
     $total20Ton = SalesData::selectRaw(
         'SUM(CAST(top_down AS INTEGER)) as total'
     )->value('total');
@@ -173,6 +177,11 @@ $count = (clone $query)->count();
         'total',
         'count',
         'total20Ton',
+
+
+        'totalPossibleInvoice',
+        'totalTopDown',
+
         'summaryRegion',
         'summaryDestination',
         'summarySalesman',

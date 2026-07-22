@@ -79,6 +79,10 @@
             class="bg-yellow-400 hover:bg-yellow-500 text-black text-xs font-bold px-4 py-2">
             Progress RA/BAST
         </button>
+        <button onclick="bulkResetColor()"
+            class="bg-gray-500 hover:bg-gray-600 text-white text-xs font-bold px-4 py-2">
+            Default
+        </button>
         <button id="btnEdit" onclick="editSelected()"
             class="bg-gray-400 text-white text-xs font-bold px-4 py-2 cursor-not-allowed"
             disabled>
@@ -156,35 +160,49 @@
 
     <!-- HEADER -->
     <thead class="bg-yellow-300">
+
 <tr>
-    <th id="thCheckbox" class="border px-2 py-1 text-center hidden">
-        <input type="checkbox" id="selectAll" class="cursor-pointer">
+    <th id="thCheckbox" rowspan="2" class="border px-2 py-1 text-center hidden">
+        <input type="checkbox" id="selectAll">
     </th>
-    <th class="border px-2 py-1 text-center">No</th>
-    <th class="border px-2 py-0">Sales Leader</th>
-    <th class="border px-2 py-0">Area</th>
-    <th class="border px-2 py-0">PPSR Name</th>
-    <th class="border px-2 py-0">End Destination</th>
-    <th class="border px-2 py-0">Customer Name</th>
-    <th class="border px-2 py-0">PP/ST3/ST5</th>
-    <th class="border px-2 py-0">Model</th>
-    <th class="border px-2 py-0">Possible Invoice (All)</th>
-    <th class="border px-2 py-0">Top Down 20 Ton</th>
-    <th class="border px-2 py-0">Amount</th>
-    <th class="border px-2 py-0">TOP</th>
-    <th class="border px-2 py-0">Status</th>
-    <th class="border px-2 py-0">Serial Number</th>
-    <th class="border px-2 py-0">Update</th>
-    <th class="border px-2 py-0">Confidence Level</th>
-    <th class="border px-2 py-0">Target Invoice</th>
-    
-    <th class="border px-2 py-0">GP %</th>
-    <th class="border px-2 py-0">Value GP</th>
-    <th class="border px-2 py-0">NPV</th>
-    <th class="border px-2 py-0">Week</th>
-    <th class="border px-2 py-0">Branch Head Leader</th>
-    <th class="border px-2 py-0">By Region</th>
+
+    <th rowspan="2" class="border px-2 py-1">No</th>
+    <th rowspan="2" class="border px-2 py-1">Sales Leader</th>
+    <th rowspan="2" class="border px-2 py-1">Area</th>
+    <th rowspan="2" class="border px-2 py-1">PPSR Name</th>
+    <th rowspan="2" class="border px-2 py-1">End Destination</th>
+    <th rowspan="2" class="border px-2 py-1">Customer Name</th>
+    <th rowspan="2" class="border px-2 py-1">PP/ST3/ST5</th>
+    <th rowspan="2" class="border px-2 py-1">Model</th>
+
+    <th class="border text-center">
+        {{ $totalPossibleInvoice }}
+    </th>
+
+    <th class="border text-center">
+        {{ $totalTopDown }}
+    </th>
+
+    <th rowspan="2" class="border px-2 py-1">Amount</th>
+    <th rowspan="2" class="border px-2 py-1">TOP</th>
+    <th rowspan="2" class="border px-2 py-1">Status</th>
+    <th rowspan="2" class="border px-2 py-1">Serial Number</th>
+    <th rowspan="2" class="border px-2 py-1">Update</th>
+    <th rowspan="2" class="border px-2 py-1">Confidence Level</th>
+    <th rowspan="2" class="border px-2 py-1">Target Invoice</th>
+    <th rowspan="2" class="border px-2 py-1">GP %</th>
+    <th rowspan="2" class="border px-2 py-1">Value GP</th>
+    <th rowspan="2" class="border px-2 py-1">NPV</th>
+    <th rowspan="2" class="border px-2 py-1">Week</th>
+    <th rowspan="2" class="border px-2 py-1">Branch Head Leader</th>
+    <th rowspan="2" class="border px-2 py-1">By Region</th>
 </tr>
+
+<tr>
+    <th class="border">Possible Invoice (All)</th>
+    <th class="border">Top Down 20 Ton</th>
+</tr>
+
 </thead>
 
     <tbody>
@@ -274,7 +292,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->pp_st ?? '-' }}
@@ -300,7 +318,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->possible_invoice ?? '-' }}
@@ -313,7 +331,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->top_down ?? '-' }}
@@ -380,7 +398,7 @@ $rowColor = match($row->row_color) {
 </td>
 
 <!-- UPDATE -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->update ?? '-' }}
@@ -394,10 +412,12 @@ $rowColor = match($row->row_color) {
 </td>
 
 <!-- CONFIDENCE -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
-         {{ $row->confidence_level !== null ? $row->confidence_level . '%' : '-' }}
+    {{ $row->confidence_level !== null
+        ? number_format($row->confidence_level * 100, 0) . '%'
+        : '-' }}
     </span>
 
     <input type="text"
@@ -408,7 +428,7 @@ $rowColor = match($row->row_color) {
 </td>
 
 <!-- TARGET -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->target_invoice ?? '-' }}
@@ -457,7 +477,7 @@ $gpColor = ($row->gp_percent ?? 0) > 20
 </td>
 
 <!-- NP % -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->np_percent ?? '-' }}
@@ -472,7 +492,7 @@ $gpColor = ($row->gp_percent ?? 0) > 20
 </td>
 
 <!-- WEEK -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->week ?? '-' }}
@@ -1222,6 +1242,42 @@ async function bulkPartial() {
         toggleSelectMode();
     }
 }
+
+// RESET WARNA
+async function bulkResetColor() {
+
+    const checked = document.querySelectorAll('.row-checkbox:checked');
+    const ids = Array.from(checked).map(cb => cb.value);
+
+    if (ids.length === 0) return;
+
+    const response = await fetch('/sales/bulk-color', {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({
+            ids,
+            row_color: null
+        })
+    });
+
+    const result = await response.json();
+
+    if(result.success){
+
+        checked.forEach(cb => {
+            const row = cb.closest('tr');
+
+            row.classList.remove('bg-green-200');
+            row.classList.remove('bg-yellow-200');
+        });
+
+        toggleSelectMode();
+    }
+}
+
 
 // EDIT (1 row)
 function editSelected() {
