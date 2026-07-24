@@ -5,7 +5,7 @@
 <div class="space-y-6">
 
     <!-- TITLE -->
-    <div class="border-l-4 border-yellow-400 pl-4">
+    <div class="border border-black-l-4 border-yellow-400 pl-4">
         <h1 class="text-lg font-bold uppercase text-gray-900">
             Possible Invoice System Input & Summary
         </h1>
@@ -125,28 +125,47 @@
         <input type="text"
                name="sales_leader"
                placeholder="Sales Leader"
-               class="border px-3 py-1 text-sm">
+               class="border border-black px-3 py-2 text-sm basis-[140px] max-w-[140px] flex-none">
 
         <input type="text"
                name="area"
                placeholder="Area"
-               class="border px-3 py-1 text-sm">
+               class="border border-black px-3 py-2 text-sm basis-[120px] max-w-[120px] flex-none">
 
         <input type="text"
                name="status"
                placeholder="Status"
-               class="border px-3 py-1 text-sm">
+               class="border border-black px-3 py-2 text-sm basis-[120px] max-w-[120px] flex-none">
+
+               <select
+                    name="confidence_level"
+                   class="border border-black px-3 py-2 text-sm basis-[170px] max-w-[170px] flex-none bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                    <option value="">Confidence Level</option>
+
+                    <option value="100"
+                        {{ request('confidence_level') == '100' ? 'selected' : '' }}>
+                        100%
+                    </option>
+
+                    <option value="not100"
+                        {{ request('confidence_level') == 'not100' ? 'selected' : '' }}>
+                        Belum 100%
+                    </option>
+
+                </select>
 
         <button
-            type="submit"
-             class="bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold px-4 py-2">
-            Apply
-        </button>
+    type="submit"
+    class="border border-black border-blue-500 bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold w-24 py-2">
+    Apply
+</button>
 
-        <a href="{{ route('dashboard') }}"
-        class="h-8 px-4 flex items-center bg-gray-500 text-white text-xs font-bold px-4 py2">
-        Reset
-        </a>
+<a
+    href="{{ route('dashboard') }}"
+    class="border border-black border-gray-500 bg-gray-500 hover:bg-gray-600 text-white text-sm font-semibold w-24 py-2 flex items-center justify-center">
+    Reset
+</a>
 
     </form>
 
@@ -162,45 +181,55 @@
     <thead class="bg-yellow-300">
 
 <tr>
-    <th id="thCheckbox" rowspan="2" class="border px-2 py-1 text-center hidden">
+    <th id="thCheckbox" rowspan="2" class="border border-black px-2 py-1 text-center hidden">
         <input type="checkbox" id="selectAll">
     </th>
 
-    <th rowspan="2" class="border px-2 py-1">No</th>
-    <th rowspan="2" class="border px-2 py-1">Sales Leader</th>
-    <th rowspan="2" class="border px-2 py-1">Area</th>
-    <th rowspan="2" class="border px-2 py-1">PPSR Name</th>
-    <th rowspan="2" class="border px-2 py-1">End Destination</th>
-    <th rowspan="2" class="border px-2 py-1">Customer Name</th>
-    <th rowspan="2" class="border px-2 py-1">PP/ST3/ST5</th>
-    <th rowspan="2" class="border px-2 py-1">Model</th>
+    <th rowspan="2" class="border border-black px-2 py-1">No</th>
+    <th rowspan="2" class="border border-black px-2 py-1">Sales Leader</th>
+    <th rowspan="2" class="border border-black px-2 py-1">Area</th>
+    <th rowspan="2" class="border border-black px-2 py-1">PPSR Name</th>
+    <th rowspan="2" class="border border-black px-2 py-1">End Destination</th>
+    <th rowspan="2" class="border border-black px-2 py-1">Customer Name</th>
+    <th rowspan="2" class="border border-black px-2 py-1">PP/ST3/ST5</th>
+    <th rowspan="2" class="border border-black px-2 py-1">Model</th>
 
-    <th class="border text-center">
+    <th class="border border-black text-center">
         {{ $totalPossibleInvoice }}
     </th>
 
-    <th class="border text-center">
+    <th class="border border-black text-center">
         {{ $totalTopDown }}
     </th>
 
-    <th rowspan="2" class="border px-2 py-1">Amount</th>
-    <th rowspan="2" class="border px-2 py-1">TOP</th>
-    <th rowspan="2" class="border px-2 py-1">Status</th>
-    <th rowspan="2" class="border px-2 py-1">Serial Number</th>
-    <th rowspan="2" class="border px-2 py-1">Update</th>
-    <th rowspan="2" class="border px-2 py-1">Confidence Level</th>
-    <th rowspan="2" class="border px-2 py-1">Target Invoice</th>
-    <th rowspan="2" class="border px-2 py-1">GP %</th>
-    <th rowspan="2" class="border px-2 py-1">Value GP</th>
-    <th rowspan="2" class="border px-2 py-1">NPV</th>
-    <th rowspan="2" class="border px-2 py-1">Week</th>
-    <th rowspan="2" class="border px-2 py-1">Branch Head Leader</th>
-    <th rowspan="2" class="border px-2 py-1">By Region</th>
+    <th class="border border-black text-center">
+    {{ number_format($totalAmountIdr, 0, ',', '.') }}
+    </th>
+
+    <th rowspan="2" class="border border-black px-2 py-1">Hedging Rate</th>
+
+    <th class="border border-black text-center">
+    {{ number_format($totalAmountUsd, 2) }}
+    </th>
+    <th rowspan="2" class="border border-black px-2 py-1">TOP</th>
+    <th rowspan="2" class="border border-black px-2 py-1">Status</th>
+    <th rowspan="2" class="border border-black px-2 py-1">Serial Number</th>
+    <th rowspan="2" class="border border-black px-2 py-1">Update</th>
+    <th rowspan="2" class="border border-black px-2 py-1">Confidence Level</th>
+    <th rowspan="2" class="border border-black px-2 py-1">Target Invoice</th>
+    <th rowspan="2" class="border border-black px-2 py-1">GP %</th>
+    <th rowspan="2" class="border border-black px-2 py-1">Value GP</th>
+    <th rowspan="2" class="border border-black px-2 py-1">NPV</th>
+    <th rowspan="2" class="border border-black px-2 py-1">Week</th>
+    <th rowspan="2" class="border border-black px-2 py-1">Branch Head Leader</th>
+    <th rowspan="2" class="border border-black px-2 py-1">By Region</th>
 </tr>
 
 <tr>
-    <th class="border">Possible Invoice (All)</th>
-    <th class="border">Top Down 20 Ton</th>
+    <th class="border border-black px-4 py-1 min-w-[140px]">Possible Invoice (All)</th>
+    <th class="border border-black px-4 py-1 min-w-[140px]">Top Down 20 Ton</th>
+    <th class="border border-black px-4 py-1 min-w-[140px]">Amount IDR</th>
+    <th class="border border-black px-4 py-1 min-w-[140px]">Amount USD</th>
 </tr>
 
 </thead>
@@ -225,11 +254,11 @@ $rowColor = match($row->row_color) {
     </td>
 
     <!-- NO -->
-    <td class="border px-2 py-1 text-center">{{ $index + 1 }}</td>
+    <td class="border border-black px-2 py-1 text-center">{{ $index + 1 }}</td>
 
         <!--  -->
 
-    <td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
 <span class="view-mode">
     {{ $row->sales_leader }}
@@ -241,7 +270,7 @@ $rowColor = match($row->row_color) {
     class="edit-mode hidden border px-2 py-0 w-full text-xs">
 
 </td>
-    <td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
 <span class="view-mode">
     {{ $row->area }}
@@ -253,7 +282,7 @@ $rowColor = match($row->row_color) {
     class="edit-mode hidden border px-2 py-0 w-full text-xs">
 
 </td>
-    <td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->ppsr ?? '-' }}
@@ -266,7 +295,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->end_dest ?? '-' }}
@@ -279,7 +308,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->customer }}
@@ -292,7 +321,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->pp_st ?? '-' }}
@@ -305,7 +334,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->model ?? '-' }}
@@ -318,7 +347,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->possible_invoice ?? '-' }}
@@ -331,7 +360,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->top_down ?? '-' }}
@@ -345,9 +374,9 @@ $rowColor = match($row->row_color) {
 </td>
 
 <!-- AMOUNT -->
-<td class="border px-2 py-1 font-semibold">
+<td class="border border-black px-2 py-1 font-semibold text-center">
 
-    <span class="view-mode">
+    <span class="view-mode amount-idr">
        {{ number_format($row->amount ?? 0, 0, ',', '.') }}
     </span>
 
@@ -358,7 +387,34 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border border-black px-2 py-1 text-center">
+
+    <span class="view-mode hedging-rate">
+    {{ $row->hedging_rate !== null ? number_format($row->hedging_rate, 0, ',', '.') : '-' }}
+    </span>
+
+    <input
+        type="number"
+        step="0.01"
+        name="hedging_rate"
+        value="{{ $row->hedging_rate }}"
+        class="edit-mode hidden border px-2 py-0 w-full text-xs">
+
+</td>
+
+<td class="border border-black px-2 py-1 text-center">
+
+    <span class="view-mode amount-usd">
+        {{ $row->amount_usd !== null ? number_format($row->amount_usd,2) : '-' }}
+    </span>
+
+    <span class="edit-mode hidden">
+        {{ $row->amount_usd !== null ? number_format($row->amount_usd,2) : '-' }}
+    </span>
+
+</td>
+
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->top ?? '-' }}
@@ -371,7 +427,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->status ?? '-' }}
@@ -384,7 +440,7 @@ $rowColor = match($row->row_color) {
 
 </td>
 
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->serial_number ?? '-' }}
@@ -398,7 +454,7 @@ $rowColor = match($row->row_color) {
 </td>
 
 <!-- UPDATE -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->update ?? '-' }}
@@ -412,13 +468,21 @@ $rowColor = match($row->row_color) {
 </td>
 
 <!-- CONFIDENCE -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
-    {{ $row->confidence_level !== null
-        ? number_format($row->confidence_level * 100, 0) . '%'
-        : '-' }}
-    </span>
+    @php
+        $confidence = $row->confidence_level;
+    @endphp
+
+    @if(is_numeric($confidence))
+        {{ number_format((float)$confidence * 100, 0) }}%
+    @elseif(!empty($confidence))
+        {{ $confidence }}
+    @else
+        -
+    @endif
+</span>
 
     <input type="text"
         name="confidence_level"
@@ -428,7 +492,7 @@ $rowColor = match($row->row_color) {
 </td>
 
 <!-- TARGET -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->target_invoice ?? '-' }}
@@ -448,11 +512,15 @@ $gpColor = ($row->gp_percent ?? 0) > 20
     : 'text-red-500';
 @endphp
 
-<td class="border px-2 py-1 {{ $gpColor }}">
+<td class="border border-black px-2 py-1 {{ $gpColor }} text-center">
 
     <span class="view-mode">
-        {{ $row->gp_percent ?? '-' }}
-    </span>
+    @if(empty($row->gp_percent) || $row->gp_percent == 0)
+        -
+    @else
+        {{ number_format(abs($row->gp_percent) * 100, 2, ',', '.') }}%
+    @endif
+</span>
 
     <input type="number"
         step="0.01"
@@ -463,10 +531,14 @@ $gpColor = ($row->gp_percent ?? 0) > 20
 </td>
 
 <!-- VALUE GP -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
-        {{ isset($row->gp_value) ? number_format($row->gp_value) : '-' }}
+    @if(empty($row->gp_value) || $row->gp_value == 0)
+        -
+    @else
+        {{ number_format(abs($row->gp_value), 0, ',', '.') }}
+    @endif
     </span>
 
     <input type="number"
@@ -477,7 +549,7 @@ $gpColor = ($row->gp_percent ?? 0) > 20
 </td>
 
 <!-- NP % -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->np_percent ?? '-' }}
@@ -492,7 +564,7 @@ $gpColor = ($row->gp_percent ?? 0) > 20
 </td>
 
 <!-- WEEK -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none text-center">
 
     <span class="view-mode">
         {{ $row->week ?? '-' }}
@@ -506,7 +578,7 @@ $gpColor = ($row->gp_percent ?? 0) > 20
 </td>
 
 <!-- BRANCH HEAD LEADER -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->branch_head_leader ?? '-' }}
@@ -520,7 +592,7 @@ $gpColor = ($row->gp_percent ?? 0) > 20
 </td>
 
 <!-- BY REGION -->
-<td class="border px-2 py-0 h-[26px] whitespace-nowrap leading-none">
+<td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap leading-none">
 
     <span class="view-mode">
         {{ $row->by_region ?? '-' }}
@@ -566,7 +638,8 @@ $gpColor = ($row->gp_percent ?? 0) > 20
     <input name="possible_invoice" placeholder="Possible Invoice" class="input">
 
     <input name="top_down" placeholder="Top Down" class="input">
-    <input name="amount" placeholder="Amount" class="input">
+    <input name="amount" placeholder="Amount IDR" class="input" type="number">
+    <input name="hedging_rate" placeholder="Hedging Rate" class="input" type="number" step="0.01">
     <input name="top" placeholder="TOP" class="input">
 
     <select name="status" class="input">
@@ -693,21 +766,21 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
         <!-- KPI -->
         <div class="grid grid-cols-3 gap-4 text-sm">
 
-            <div class="border p-4">
+            <div class="border border-black p-4">
                 <p class="text-xs text-gray-500 uppercase">Total Amount</p>
                 <h2 class="font-bold text-lg">
                     {{ number_format(\App\Models\SalesData::sum('amount')) }}
                 </h2>
             </div>
 
-            <div class="border p-4">
+            <div class="border border-black p-4">
                 <p class="text-xs text-gray-500 uppercase">Total All Model</p>
                 <h2 class="font-bold text-lg">
                     {{ \App\Models\SalesData::count() }}
                 </h2>
             </div>
 
-          <div  class="border p-4">
+          <div  class="border border-black p-4">
             <p class="text-xs text-gray-500 uppercase">Total 20 Ton</p>
             <h2 class="font-bold text-lg">
                 {{ number_format($total20Ton,0,',','.') }}
@@ -720,21 +793,21 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
     <div class="flex gap-4 min-w-max" style="align-items:flex-start;">
 
         {{-- REGION --}}
-        <table class="border border-collapse text-xs self-start h-fit">
+        <table class="border border-black border-collapse text-xs self-start h-fit">
         <thead class="bg-yellow-300">
         <tr>
-            <th class="border px-2 py-1">By Region</th>
-            <th class="border px-2 py-1">Qty</th>
-            <th class="border px-2 py-1">Value</th>
+            <th class="border border-black px-2 py-1">By Region</th>
+            <th class="border border-black px-2 py-1">Qty</th>
+            <th class="border border-black px-2 py-1">Value</th>
         </tr>
         </thead>
 
             <tbody>
                 @foreach($summaryRegion as $row)
                 <tr>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->by_region }}</td>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->by_region }}</td>
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">
                         {{ number_format($row->value,0,',','.') }}
                     </td>
                 </tr>
@@ -743,21 +816,21 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
         </table>
 
         {{-- END DESTINATION --}}
-        <table class="border border-collapse text-xs self-start h-fit">
+        <table class="border border-black border-collapse text-xs self-start h-fit">
             <thead class="bg-yellow-300">
                 <tr>
-                    <th class="border px-2 py-1">End Destination by Branch</th>
-                    <th class="border px-2 py-1">Qty</th>
-                    <th class="border px-2 py-1">Value</th>
+                    <th class="border border-black px-2 py-1">End Destination by Branch</th>
+                    <th class="border border-black px-2 py-1">Qty</th>
+                    <th class="border border-black px-2 py-1">Value</th>
                 </tr>
             </thead>
 
             <tbody>
                 @foreach($summaryDestination as $row)
                 <tr>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->end_dest }}</td>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->end_dest }}</td>
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">
                         {{ number_format($row->value,0,',','.') }}
                     </td>
                 </tr>
@@ -766,32 +839,32 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
         </table>
 
         {{-- SALESMAN --}}
-        <table class="border border-collapse text-xs self-start h-fit">
+        <table class="border border-black border-collapse text-xs self-start h-fit">
     <thead class="bg-yellow-300">
         <tr>
-            <th class="border px-2 py-1">By Salesman</th>
-            <th class="border px-2 py-1">Qty</th>
-            <th class="border px-2 py-1">Qty 20T</th>
-            <th class="border px-2 py-1">Value</th>
+            <th class="border border-black px-2 py-1">By Salesman</th>
+            <th class="border border-black px-2 py-1">Qty</th>
+            <th class="border border-black px-2 py-1">Qty 20T</th>
+            <th class="border border-black px-2 py-1">Value</th>
         </tr>
     </thead>
 
     <tbody>
     @foreach($summarySalesman as $row)
         <tr>
-            <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
+            <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">
                 {{ $row->ppsr }}
             </td>
 
-            <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
+            <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">
                 {{ $row->qty }}
             </td>
 
-            <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
+            <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">
                 {{ $row->qty20t }}
             </td>
 
-            <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
+            <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">
                 {{ number_format($row->value,0,',','.') }}
             </td>
         </tr>
@@ -800,21 +873,21 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
 </table>
 
         {{-- SALES LEADER --}}
-        <table class="border border-collapse text-xs self-start h-fit">
+        <table class="border border-black border-collapse text-xs self-start h-fit">
             <thead class="bg-yellow-300">
                 <tr>
-                    <th class="border px-2 py-1">By Sales Leader</th>
-                    <th class="border px-2 py-1">Qty</th>
-                    <th class="border px-2 py-1">Value</th>
+                    <th class="border border-black px-2 py-1">By Sales Leader</th>
+                    <th class="border border-black px-2 py-1">Qty</th>
+                    <th class="border border-black px-2 py-1">Value</th>
                 </tr>
             </thead>
 
             <tbody>
                 @foreach($summarySalesLeader as $row)
                 <tr>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->sales_leader }}</td>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->sales_leader }}</td>
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">
                         {{ number_format($row->value,0,',','.') }}
                     </td>
                 </tr>
@@ -823,21 +896,21 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
         </table>
 
         {{-- BRANCH LEADER --}}
-        <table class="border border-collapse text-xs self-start h-fit">
+        <table class="border border-black border-collapse text-xs self-start h-fit">
             <thead class="bg-yellow-300">
                 <tr>
-                    <th class="border px-2 py-1">By Branch Leader</th>
-                    <th class="border px-2 py-1">Qty</th>
-                    <th class="border px-2 py-1">Value</th>
+                    <th class="border border-black px-2 py-1">By Branch Leader</th>
+                    <th class="border border-black px-2 py-1">Qty</th>
+                    <th class="border border-black px-2 py-1">Value</th>
                 </tr>
             </thead>
 
             <tbody>
                 @foreach($summaryBranchLeader as $row)
                 <tr>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->branch_head_leader }}</td>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->branch_head_leader }}</td>
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">
                         {{ number_format($row->value,0,',','.') }}
                     </td>
                 </tr>
@@ -846,21 +919,21 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
         </table>
 
         {{-- STATUS --}}
-        <table class="border border-collapse text-xs self-start h-fit">
+        <table class="border border-black border-collapse text-xs self-start h-fit">
             <thead class="bg-yellow-300">
                 <tr>
-                    <th class="border px-2 py-1">By Status</th>
-                    <th class="border px-2 py-1">Qty</th>
-                    <th class="border px-2 py-1">Value</th>
+                    <th class="border border-black px-2 py-1">By Status</th>
+                    <th class="border border-black px-2 py-1">Qty</th>
+                    <th class="border border-black px-2 py-1">Value</th>
                 </tr>
             </thead>
 
             <tbody>
                 @foreach($summaryStatus as $row)
                 <tr>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->status }}</td>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->status }}</td>
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">
                         {{ number_format($row->value,0,',','.') }}
                     </td>
                 </tr>
@@ -869,21 +942,21 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
         </table>
 
         {{-- CONFIDENCE --}}
-        <table class="border border-collapse text-xs self-start h-fit">
+        <table class="border border-black border-collapse text-xs self-start h-fit">
             <thead class="bg-yellow-300">
                 <tr>
-                    <th class="border px-2 py-1">By Confidence Level</th>
-                    <th class="border px-2 py-1">Qty</th>
-                    <th class="border px-2 py-1">Value</th>
+                    <th class="border border-black px-2 py-1">By Confidence Level</th>
+                    <th class="border border-black px-2 py-1">Qty</th>
+                    <th class="border border-black px-2 py-1">Value</th>
                 </tr>
             </thead>
 
             <tbody>
                 @foreach($summaryConfidence as $row)
                 <tr>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->confidence_level }}</td>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
-                    <td class="border px-2 py-0 h-[26px] whitespace-nowrap">
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->confidence_level }}</td>
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">{{ $row->qty }}</td>
+                    <td class="border border-black px-2 py-0 h-[26px] whitespace-nowrap">
                         {{ number_format($row->value,0,',','.') }}
                     </td>
                 </tr>
@@ -964,7 +1037,9 @@ class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z
                 <input name="possible_invoice" placeholder="Possible Invoice" class="input">
 
                 <input name="top_down" placeholder="Top Down" class="input">
-                <input name="amount" placeholder="Amount" class="input">
+                <input name="amount" placeholder="Amount IDR" class="input">
+
+                <input name="hedging_rate" placeholder="Hedging Rate" class="input" type="number" step="0.01">
 
                 <input name="top" placeholder="TOP" class="input">
 
@@ -1315,16 +1390,25 @@ function saveSelected(row) {
 
     const formData = new FormData();
 
-    row.querySelectorAll('.edit-mode').forEach(input => {
-        formData.append(
-            input.name,
-            input.value
-        );
+    row.querySelectorAll('.edit-mode').forEach(el => {
+
+    if (
+        el.tagName === 'INPUT' ||
+        el.tagName === 'SELECT' ||
+        el.tagName === 'TEXTAREA'
+    ) {
+        formData.append(el.name, el.value);
+    }
+
     });
 
     formData.append('_method', 'PUT');
 
-    fetch('/sales/' + id, {
+    for (let pair of formData.entries()) {
+    console.log(pair[0], pair[1]);
+    }
+
+    fetch('/sales/' + id + '/inline-update', {
         method: 'POST',
         headers: {
             'X-CSRF-TOKEN':
@@ -1334,17 +1418,45 @@ function saveSelected(row) {
         },
         body: formData
     })
-    .then(response => response.text())
-    .then(() => {
+    .then(response => response.json())
+    .then(result => {
 
-    row.querySelectorAll('td').forEach(td => {
-        const span = td.querySelector('.view-mode');
-        const input = td.querySelector('.edit-mode');
+    const amountSpan = row.querySelector('.amount-idr');
+const hedgingSpan = row.querySelector('.hedging-rate');
+const usdSpan = row.querySelector('.amount-usd');
+const inputAmount = row.querySelector('input[name="amount"]');
 
-        if (span && input) {
-            span.textContent = input.value;
-        }
+amountSpan.textContent =
+    Number(inputAmount.value).toLocaleString('id-ID');
+
+hedgingSpan.textContent =
+    Number(result.data.hedging_rate).toLocaleString('id-ID');
+
+usdSpan.textContent =
+    Number(result.data.amount_usd).toLocaleString('id-ID', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
     });
+
+row.querySelectorAll('td').forEach(td => {
+
+    const span = td.querySelector('.view-mode');
+    const input = td.querySelector('.edit-mode');
+
+    if (span && input) {
+
+    switch (input.name) {
+
+        case 'amount':
+        case 'hedging_rate':
+            // sudah diupdate di atas
+            break;
+
+        default:
+            span.textContent = input.value;
+    }
+    }
+});
 
     row.querySelectorAll('.view-mode').forEach(el => {
         el.classList.remove('hidden');

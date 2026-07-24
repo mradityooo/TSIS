@@ -27,6 +27,29 @@ class SalesImport implements ToModel, WithStartRow, WithCalculatedFormulas
             return null;
         }
 
+        $qty = is_numeric($row[8] ?? null)
+            ? (int) $row[8]
+            : 0;
+
+        $amountIdr = is_numeric($row[10] ?? null)
+            ? (float) $row[10]
+            : 0;
+
+        // Sementara belum ada kolom Hedging Rate di Excel
+        $hedgingRate = 0;
+
+        $amountUsd = 0;
+
+        if ($hedgingRate > 0) {
+            $amountUsd = ($amountIdr * $qty) / $hedgingRate;
+        }
+
+        $amountUsd = 0;
+
+        if ($hedgingRate > 0) {
+            $amountUsd = ($amountIdr * $qty) / $hedgingRate;
+        }
+
         return new SalesData([
 
             'sales_leader'       => $row[1] ?? null,
@@ -48,6 +71,10 @@ class SalesImport implements ToModel, WithStartRow, WithCalculatedFormulas
             'amount' => is_numeric($row[10] ?? null)
                 ? (int) $row[10]
                 : 0,
+
+            'hedging_rate' => $hedgingRate,
+            'amount_usd' => $amountUsd,
+
             'top'                => $row[11] ?? null,
 
             'status'             => $row[12] ?? 'pending',

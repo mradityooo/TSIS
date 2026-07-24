@@ -79,6 +79,16 @@ if(request('status')){
     );
 }
 
+if (request('confidence_level') == '100') {
+
+    $query->where('confidence_level', '1');
+
+} elseif (request('confidence_level') == 'not100') {
+
+    $query->where('confidence_level', '<>', '1');
+
+}
+
 $data = $query
     ->orderBy('id','asc')
     ->get();
@@ -88,8 +98,10 @@ $total = (clone $query)->sum('amount');
 $count = (clone $query)->count();
 
 $totalPossibleInvoice = (clone $query)->sum('possible_invoice');
-
 $totalTopDown = (clone $query)->sum('top_down');
+
+$totalAmountIdr = (clone $query)->sum('amount');
+$totalAmountUsd = (clone $query)->sum('amount_usd');
 
     $total20Ton = SalesData::selectRaw(
         'SUM(CAST(top_down AS INTEGER)) as total'
@@ -182,6 +194,9 @@ $totalTopDown = (clone $query)->sum('top_down');
         'totalPossibleInvoice',
         'totalTopDown',
 
+        'totalAmountIdr',
+        'totalAmountUsd',
+
         'summaryRegion',
         'summaryDestination',
         'summarySalesman',
@@ -209,6 +224,17 @@ $totalTopDown = (clone $query)->sum('top_down');
 
     public function store(Request $request)
     {
+         $qty = $request->possible_invoice ?? 0;
+
+    $amountIdr = $request->amount ?? 0;
+
+    $hedgingRate = $request->hedging_rate ?? 0;
+
+    $amountUsd = 0;
+
+    if ($hedgingRate > 0) {
+        $amountUsd = ($amountIdr * $qty) / $hedgingRate;
+    }
         SalesData::create([
     'sales_leader' => $request->sales_leader,
     'area' => $request->area,
@@ -220,6 +246,8 @@ $totalTopDown = (clone $query)->sum('top_down');
     'possible_invoice' => $request->possible_invoice,
     'top_down' => $request->top_down,
     'amount' => $request->amount,
+    'hedging_rate' => $hedgingRate,
+    'amount_usd' => $amountUsd,
     'top' => $request->top,
     'status' => $request->status ?? 'pending',
     'serial_number' => $request->serial_number,
@@ -400,6 +428,18 @@ public function export()
         return back();
     }
 
+    $qty = $request->possible_invoice ?? 0;
+
+    $amountIdr = $request->amount ?? 0;
+
+    $hedgingRate = $request->hedging_rate ?? 0;
+
+    $amountUsd = 0;
+
+    if ($hedgingRate > 0) {
+        $amountUsd = ($amountIdr * $qty) / $hedgingRate;
+    }
+
     
     $data->update([
         'sales_leader' => $request->sales_leader,
@@ -412,6 +452,8 @@ public function export()
         'possible_invoice' => $request->possible_invoice,
         'top_down' => $request->top_down,
         'amount' => $request->amount,
+        'hedging_rate' => $hedgingRate,
+        'amount_usd' => $amountUsd,
         'top' => $request->top,
         'status' => $request->status,
         'serial_number' => $request->serial_number,
@@ -447,6 +489,18 @@ public function export()
 {
     $sale = SalesData::findOrFail($id);
 
+    $qty = $request->possible_invoice ?? 0;
+
+    $amountIdr = $request->amount ?? 0;
+
+    $hedgingRate = $request->hedging_rate ?? 0;
+
+    $amountUsd = 0;
+
+    if ($hedgingRate > 0) {
+        $amountUsd = ($amountIdr * $qty) / $hedgingRate;
+    }
+
     $sale->update([
 
         'sales_leader' => $request->sales_leader,
@@ -459,6 +513,8 @@ public function export()
         'possible_invoice' => $request->possible_invoice,
         'top_down' => $request->top_down,
         'amount' => $request->amount,
+        'hedging_rate' => $hedgingRate,
+        'amount_usd' => $amountUsd,
         'top' => $request->top,
         'status' => $request->status,
         'serial_number' => $request->serial_number,
@@ -475,8 +531,11 @@ public function export()
     ]);
 
     return response()->json([
-        'success' => true,
-        'message' => 'Data berhasil diupdate'
+    'success' => true,
+    'data' => [
+        'hedging_rate' => $sale->hedging_rate,
+        'amount_usd' => $sale->amount_usd,
+    ]
     ]);
 }
 

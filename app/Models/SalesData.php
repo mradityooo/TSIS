@@ -19,6 +19,8 @@ class SalesData extends Model
     'possible_invoice',
     'top_down',
     'amount',
+    'hedging_rate',
+    'amount_usd',
     'top',
     'status',
     'serial_number',
